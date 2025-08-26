@@ -1,0 +1,163 @@
+'use strict';
+
+module.exports = {
+  up: async (queryInterface, Sequelize) => {
+    const now = new Date();
+    const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+    const weekAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+
+    await queryInterface.bulkInsert('approval_chains', [
+      // Approval chain for REQ-00001 (Completed)
+      {
+        id: 1,
+        requestId: 1,
+        approverId: 2,
+        approvalOrder: 1,
+        status: 'approved',
+        approverName: 'Operations Manager',
+        approverRole: 'manager',
+        approverEmail: 'manager1@africell.sl',
+        comments: 'Approved. Employee has sufficient leave balance.',
+        signatureData: null,
+        signatureApplied: false,
+        actionDate: new Date(weekAgo.getTime() + 12 * 60 * 60 * 1000),
+        delegatedTo: null,
+        delegationReason: null,
+        isParallel: false,
+        estimatedDuration: 24,
+        actualDuration: 12,
+        remindersSent: 0,
+        lastReminderAt: null,
+        metadata: '{}',
+        createdAt: weekAgo,
+        updatedAt: new Date(weekAgo.getTime() + 12 * 60 * 60 * 1000)
+      },
+      {
+        id: 2,
+        requestId: 1,
+        approverId: 4,
+        approvalOrder: 2,
+        status: 'approved',
+        approverName: 'HR Director',
+        approverRole: 'approver',
+        approverEmail: 'approver2@africell.sl',
+        comments: 'Final approval granted. Please coordinate with team for coverage.',
+        signatureData: null,
+        signatureApplied: false,
+        actionDate: new Date(weekAgo.getTime() + 36 * 60 * 60 * 1000),
+        delegatedTo: null,
+        delegationReason: null,
+        isParallel: false,
+        estimatedDuration: 24,
+        actualDuration: 24,
+        remindersSent: 0,
+        lastReminderAt: null,
+        metadata: '{}',
+        createdAt: new Date(weekAgo.getTime() + 12 * 60 * 60 * 1000),
+        updatedAt: new Date(weekAgo.getTime() + 36 * 60 * 60 * 1000)
+      },
+      // Approval chain for REQ-00002 (In Review)
+      {
+        id: 3,
+        requestId: 2,
+        approverId: 2,
+        approvalOrder: 1,
+        status: 'approved',
+        approverName: 'Operations Manager',
+        approverRole: 'manager',
+        approverEmail: 'manager1@africell.sl',
+        comments: 'Approved. Valid business justification for development needs.',
+        signatureData: null,
+        signatureApplied: false,
+        actionDate: new Date(yesterday.getTime() + 8 * 60 * 60 * 1000),
+        delegatedTo: null,
+        delegationReason: null,
+        isParallel: false,
+        estimatedDuration: 24,
+        actualDuration: 8,
+        remindersSent: 0,
+        lastReminderAt: null,
+        metadata: '{}',
+        createdAt: yesterday,
+        updatedAt: new Date(yesterday.getTime() + 8 * 60 * 60 * 1000)
+      },
+      {
+        id: 4,
+        requestId: 2,
+        approverId: 3,
+        approvalOrder: 2,
+        status: 'pending',
+        approverName: 'Finance Director',
+        approverRole: 'approver',
+        approverEmail: 'approver1@africell.sl',
+        comments: null,
+        signatureData: null,
+        signatureApplied: false,
+        actionDate: null,
+        delegatedTo: null,
+        delegationReason: null,
+        isParallel: false,
+        estimatedDuration: 48,
+        actualDuration: null,
+        remindersSent: 0,
+        lastReminderAt: null,
+        metadata: '{}',
+        createdAt: new Date(yesterday.getTime() + 8 * 60 * 60 * 1000),
+        updatedAt: new Date(yesterday.getTime() + 8 * 60 * 60 * 1000)
+      },
+      // Approval chain for REQ-00003 (Pending)
+      {
+        id: 5,
+        requestId: 3,
+        approverId: 2,
+        approvalOrder: 1,
+        status: 'pending',
+        approverName: 'Operations Manager',
+        approverRole: 'manager',
+        approverEmail: 'manager1@africell.sl',
+        comments: null,
+        signatureData: null,
+        signatureApplied: false,
+        actionDate: null,
+        delegatedTo: null,
+        delegationReason: null,
+        isParallel: false,
+        estimatedDuration: 24,
+        actualDuration: null,
+        remindersSent: 0,
+        lastReminderAt: null,
+        metadata: '{}',
+        createdAt: now,
+        updatedAt: now
+      },
+      {
+        id: 6,
+        requestId: 3,
+        approverId: 3,
+        approvalOrder: 2,
+        status: 'pending',
+        approverName: 'Finance Director',
+        approverRole: 'approver',
+        approverEmail: 'approver1@africell.sl',
+        comments: null,
+        signatureData: null,
+        signatureApplied: false,
+        actionDate: null,
+        delegatedTo: null,
+        delegationReason: null,
+        isParallel: false,
+        estimatedDuration: 24,
+        actualDuration: null,
+        remindersSent: 0,
+        lastReminderAt: null,
+        metadata: '{}',
+        createdAt: now,
+        updatedAt: now
+      }
+    ]);
+  },
+
+  down: async (queryInterface, Sequelize) => {
+    await queryInterface.bulkDelete('approval_chains', null, {});
+  }
+};
